@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glory Food — Chawarma Pizza Livraison Cotonou</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #fafafa;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Navigation */
+        header {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1528 100%);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            font-size: 14px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+        }
+
+        .btn-commander {
+            background: white;
+            color: #c41e3a;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s;
+        }
+
+        .btn-commander:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1528 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #c41e3a;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: white;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .info-text a {
+            color: #c41e3a;
+            font-weight: 600;
+        }
+
+        /* Best Sellers */
+        .section {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(196, 30, 58, 0.15);
+        }
+
+        .product-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #c41e3a;
+        }
+
+        .btn-ajouter {
+            background: #c41e3a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-ajouter:hover {
+            background: #a01627;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: white;
+            padding: 3rem 1rem;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: #fafafa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #c41e3a;
+        }
+
+        .stars {
+            font-size: 13px;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1528 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 15px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #c41e3a;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid white;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f5;
+            padding: 2rem 1rem;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-info {
+            margin-top: 1rem;
+            font-size: 12px;
+        }
+
+        .footer-info span {
+            display: inline-block;
+            margin-right: 2rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🔥 Glory Food</div>
+            <nav>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Contact</a>
+                <button class="btn-commander" onclick="window.open('https://wa.me/+2290157007802?text=Bonjour%20Glory%20Food%2C%20je%20souhaite%20passer%20une%20commande', '_blank')">Commander</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Saveurs européennes et béninoises</h1>
+        <p>Chawarmas, pizzas, popcorns & spécialités — livrés frais à votre porte</p>
+        <button class="btn-primary" onclick="window.open('https://wa.me/+2290157007802?text=Bonjour%20Glory%20Food%2C%20je%20souhaite%20passer%20une%20commande', '_blank')">📲 Commander maintenant</button>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-item">
+            <div class="info-icon">⏰</div>
+            <div class="info-title">Horaires</div>
+            <div class="info-text">10h - 23h sans interruption</div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-title">Localisation</div>
+            <div class="info-text">Carré 93 Finangnon, Akpakpa</div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div class="info-title">Commande rapide</div>
+            <div class="info-text"><a href="tel:+2290157007802">01 57 00 78 02</a></div>
+        </div>
+    </div>
+
+    <!-- Best Sellers -->
+    <div id="menu" class="section">
+        <h2 class="section-title">⭐ Les incontournables</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon">🌮</div>
+                <h3 class="product-name">Chawarma Poulet</h3>
+                <p class="product-desc">Poulet grillé, légumes frais, sauce blanche crémeuse dans un pain pita croustillant</p>
+                <div class="product-footer">
+                    <span class="product-price">2 500 FCFA</span>
+                    <button class="btn-ajouter" onclick="window.open('https://wa.me/+2290157007802?text=Je%20souhaite%20commander%20Chawarma%20Poulet', '_blank')">Ajouter</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🍕</div>
+                <h3 class="product-name">Pizza Royale</h3>
+                <p class="product-desc">Fromage fondant, pepperoni, poivrons, oignons et sauce tomate maison</p>
+                <div class="product-footer">
+                    <span class="product-price">5 000 FCFA</span>
+                    <button class="btn-ajouter" onclick="window.open('https://wa.me/+2290157007802?text=Je%20souhaite%20commander%20Pizza%20Royale', '_blank')">Ajouter</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🍿</div>
+                <h3 class="product-name">Popcorn Caramel</h3>
+                <p class="product-desc">Popcorn croquant nappé de caramel au beurre salé, irrésistible</p>
+                <div class="product-footer">
+                    <span class="product-price">1 000 FCFA</span>
+                    <button class="btn-ajouter" onclick="window.open('https://wa.me/+2290157007802?text=Je%20souhaite%20commander%20Popcorn%20Caramel', '_blank')">Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials-section">
+        <div class="testimonials-container">
+            <h2 class="section-title">❤️ Ce que disent nos clients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Les meilleurs chawarmas d'Akpakpa ! Toujours frais et copieux. Je commande chaque semaine."</p>
+                    <div class="testimonial-author">— Aïcha M.</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"La pizza est délicieuse et la livraison super rapide. Glory Food ne déçoit jamais !"</p>
+                    <div class="testimonial-author">— David K.</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"J'adore leurs spécialités béninoises. Le pâté avec la sauce tomate est un régal."</p>
+                    <div class="testimonial-author">— Bénédicte A.</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Ambiance top, prix abordables, nourriture savoureuse. Mon restaurant préféré à Cotonou."</p>
+                    <div class="testimonial-author">— Serge T.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div id="contact" class="cta-section">
+        <h2>Prêt à commander?</h2>
+        <p>Contactez-nous par WhatsApp ou appelez</p>
+        <div class="cta-buttons">
+            <button class="btn-secondary" onclick="window.open('https://wa.me/+2290157007802?text=Bonjour%20Glory%20Food%2C%20je%20souhaite%20passer%20une%20commande', '_blank')">💬 WhatsApp</button>
+            <a href="tel:+2290157007802" class="btn-outline">📞 01 57 00 78 02</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p><strong>© 2026 Glory Food. Tous droits réservés.</strong></p>
+            <div class="footer-info">
+                <span>contact@gloryfood.bj</span>
+                <span>Carré 93 Finangnon, Akpakpa, Cotonou</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
